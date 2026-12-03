@@ -1,590 +1,208 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030817">
-<title>QUREO AI</title>
-
-<script src="https://js.puter.com/v2/"></script>
+<title>A Gift for Asia ❤️</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--cyan:#35d9ff;--blue:#397cff;--purple:#9b5cff}
-body{background:#030817;min-height:100vh;overflow-x:hidden;color:white;font-family:Arial,sans-serif}
-.space{position:fixed;inset:0;z-index:-3;overflow:hidden;background:linear-gradient(rgba(3,8,25,.35),rgba(3,8,25,.65)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90") center center/cover no-repeat;background-color:#030817}
-.nebula{position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(110px);opacity:.19;animation:nebulaMove 20s ease-in-out infinite alternate}
-.nebula.one{background:#087dff;top:-300px;left:-200px}
-.nebula.two{background:#8c20ff;bottom:-350px;right:-180px;animation-delay:-7s}
-@keyframes nebulaMove{from{transform:translate(0,0) scale(1)}to{transform:translate(100px,80px) scale(1.25)}}
-.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20px 30px,white,transparent),radial-gradient(1px 1px at 90px 80px,white,transparent),radial-gradient(2px 2px at 160px 150px,white,transparent),radial-gradient(1px 1px at 240px 50px,white,transparent),radial-gradient(2px 2px at 300px 200px,white,transparent);background-size:350px 250px;opacity:.65;animation:starsMove 40s linear infinite}
-@keyframes starsMove{from{transform:translateY(0)}to{transform:translateY(250px)}}
-.planet{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#54b7ff,#102c75 55%,#050b24);box-shadow:0 0 50px #1675ff66,0 0 120px #1675ff33;left:-150px;top:28%;opacity:.45;animation:planetFloat 15s ease-in-out infinite alternate}
-@keyframes planetFloat{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(35px) rotate(15deg)}}
-.glow{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,transparent,#050b1d66)}
-.container{width:min(100% - 32px,1050px);margin:auto;padding:24px 0 35px}
-.top-bar{display:flex;justify-content:flex-start;margin-bottom:28px}
-.developer{display:flex;align-items:center;gap:14px;padding:12px 18px;border:1px solid #42cfff77;border-radius:20px;background:#10213cdd;box-shadow:0 0 25px #168dff33}
-.avatar{width:72px;height:72px;flex-shrink:0;overflow:hidden;border-radius:50%;border:3px solid var(--cyan);box-shadow:0 0 18px #35d9ff99;background:linear-gradient(135deg,#13d8ff,#8c50ff)}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.developer-info small{display:block;color:#c3d4ed;font-size:12px;margin-bottom:6px}
-.developer-info strong{display:block;color:var(--cyan);font-size:18px}
-.hero{text-align:center;margin-bottom:28px}
-.logo{font-size:clamp(42px,8vw,68px);font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#28e0ff,#6689ff,#bd65ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #2d9dff55)}
-.subtitle{color:#c3d5f5;font-size:14px;letter-spacing:3px;margin-top:5px}
-.panel{background:rgba(9,20,48,.84);border:1px solid #35cfff55;border-radius:25px;padding:24px;margin-bottom:22px;box-shadow:0 0 35px #087dff18,inset 0 0 25px #1d4c8a0c;backdrop-filter:blur(15px);position:relative;overflow:hidden}
-.panel::before{content:"";position:absolute;top:0;right:10%;width:80%;height:2px;background:linear-gradient(90deg,transparent,#28dfff,#9660ff,transparent)}
-.panel-title{font-size:20px;margin-bottom:20px}
-.panel-title span{color:var(--cyan)}
-.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.feature{padding:15px 12px;min-width:0;border:1px solid #3c8fff35;border-radius:17px;background:linear-gradient(135deg,#12294a99,#11152f99);transition:.3s}
-.feature:hover{transform:translateY(-3px);border-color:#38d9ff99;box-shadow:0 0 18px #168dff22}
-.feature h3{font-size:15px;margin-bottom:7px;color:#eaf8ff}
-.feature p{font-size:12px;color:#b9c9e4;line-height:1.7}
-.form-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px}
-.form-heading h2{font-size:19px}
-.ready{color:#6dffb0;background:#0c583a55;border:1px solid #36e89a55;border-radius:30px;padding:7px 13px;font-size:11px;white-space:nowrap}
-.field{margin-bottom:17px}
-.auto-detect{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #35d9ff55;border-radius:14px;background:linear-gradient(120deg,#102c4b99,#24174788)}
-.auto-detect .auto-icon{font-size:25px}
-.auto-detect strong{display:block;color:#65e6ff;font-size:13px;margin-bottom:5px}
-.auto-detect p{color:#bdcde5;font-size:11px;line-height:1.7}
-.auto-detect>span{margin-right:auto;white-space:nowrap;color:#70ffbd;border:1px solid #36e89a55;background:#0c583a55;border-radius:20px;padding:5px 9px;font-size:10px}
-.field>label,.question-top label{display:block;font-size:13px;color:#d7e7ff;margin-bottom:9px}
-textarea{width:100%;color:white;background:#08152d;border:1px solid #3566a0;border-radius:13px;padding:14px;outline:none;font-family:inherit;font-size:13px;transition:.2s;min-height:145px;resize:vertical;line-height:1.8}
-textarea:focus{border-color:var(--cyan);box-shadow:0 0 12px #1b9dff30}
-textarea::placeholder{color:#8194b4}
-.question-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
-.question-top label{margin:0}
-.counter{color:#8da6c8;font-size:11px;direction:ltr}
-.upload{display:block;text-align:center;padding:15px;margin-top:12px;border:1px dashed #438acb;border-radius:13px;color:#c6ddff;font-size:12px;cursor:pointer;background:#10244366}
-.upload input{display:none}
-.upload small{display:block;margin-top:6px;color:#8ba4c6}
-#imagePreview{max-width:100%;max-height:180px;display:none;margin:12px auto 0;border-radius:12px}
-.quick-title{color:#bdcde5;font-size:12px;margin:18px 0 10px}
-.quick-buttons{display:flex;flex-wrap:wrap;gap:8px}
-.quick-buttons button{border:1px solid #3e6ca5;background:#14294a;color:#d5e8ff;border-radius:30px;padding:8px 13px;font-size:11px;cursor:pointer}
-.quick-buttons button:hover{border-color:var(--cyan)}
-.mode-title{font-size:13px;color:#d8e7ff;margin:20px 0 10px}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.mode{padding:12px 5px;text-align:center;background:#0b1932;border:1px solid #345781;border-radius:12px;color:#c9d9ef;font-family:inherit;font-size:11px;cursor:pointer}
-.mode.active{color:#62e4ff;border-color:#30d9ff;background:#12335a;box-shadow:0 0 12px #21bfff22}
-.actions{display:grid;gap:11px;margin-top:22px}
-.solve-btn,.clear-btn{width:100%;padding:15px;border-radius:13px;font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
-.solve-btn{color:#041426;border:none;background:linear-gradient(90deg,#29dcf7,#468cff,#a45bff);box-shadow:0 5px 25px #258dff35}
-.solve-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.solve-btn:disabled{opacity:.7;cursor:wait;transform:none}
-.clear-btn{color:#d6e5ff;border:1px solid #47618a;background:#101c35}
-.answer{margin-top:22px;padding:20px;min-height:115px;background:linear-gradient(145deg,#071329,#0d1b38);border:1px solid #35cfff66;border-radius:16px;box-shadow:0 0 20px #087dff15}
-.answer>h3{font-size:16px;color:var(--cyan);margin-bottom:15px;padding-bottom:12px;border-bottom:1px solid #35cfff33}
-.answer-content{direction:rtl;text-align:right;color:#d8e7ff;font-size:14px;line-height:2;overflow-wrap:anywhere;white-space:normal}
-.answer-content h3{color:#35d9ff;font-size:16px;margin:18px 0 9px}
-.answer-content p{color:#d8e7ff;margin:9px 0;line-height:2}
-.answer-content strong{color:#55e5ff}
-.answer-content pre{direction:ltr;text-align:left;white-space:pre;overflow-x:auto;background:#030b1b;border:1px solid #2875a8;border-radius:12px;padding:15px;margin:14px 0;color:#8ff5ff;font-size:13px;line-height:1.8}
-.answer-content code{font-family:Consolas,monospace}
-.answer-content :not(pre)>code{direction:ltr;display:inline-block;background:#142b49;color:#70eaff;padding:2px 7px;border-radius:5px}
-.answer-content ul,.answer-content ol{padding-right:25px;margin:10px 0}
-.answer-tools{display:flex;justify-content:flex-end;margin:-5px 0 12px}
-.copy-btn{border:1px solid #3c83b8;background:#102746;color:#c9edff;border-radius:9px;padding:8px 12px;font:inherit;font-size:11px;cursor:pointer}
-.copy-btn:hover{border-color:var(--cyan);background:#15375c}
-.notice{font-size:11px;color:#9bb4d5;line-height:1.8;margin-top:12px;text-align:center}
-.answer-content li{margin:6px 0}
-footer{text-align:center;padding:20px 10px;color:#849bbd;font-size:11px}
-@media(min-width:900px){.features{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:520px){
-.container{width:calc(100% - 22px);padding-top:16px}
-.panel{padding:17px 13px;border-radius:20px}
-.top-bar{margin-bottom:22px}
-.avatar{width:62px;height:62px}
-.developer{padding:10px 13px;gap:11px}
-.developer-info strong{font-size:15px}
-.developer-info small{font-size:10px}
-.logo{font-size:43px}
-.subtitle{font-size:12px}
-.panel-title{font-size:17px;margin-bottom:15px}
-.feature{padding:12px 9px}
-.feature h3{font-size:13px}
-.feature p{font-size:10px;line-height:1.6}
-.form-heading h2{font-size:16px}
-textarea{font-size:12px;padding:12px}
-.ready{font-size:10px;padding:6px 9px}
-.modes{gap:6px}
-.mode{font-size:10px;padding:11px 3px}
-.solve-btn,.clear-btn{font-size:13px}
-.answer-content{font-size:13px}
-.answer-content pre{font-size:12px;padding:11px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-@media(prefers-reduced-motion:reduce){.nebula,.stars,.planet{animation:none}}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #10060c, #35101f, #160711);
+  color: white;
+  font-family: Tahoma, Arial, sans-serif;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 550px;
+  padding: 35px 22px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 25px;
+  background: rgba(255,255,255,.06);
+  box-shadow: 0 0 45px rgba(255,0,90,.12);
+  backdrop-filter: blur(12px);
+  z-index: 2;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1.3s infinite;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #ff8eae;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #f8dce5;
+  line-height: 2;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+button {
+  border: none;
+  border-radius: 50px;
+  padding: 15px 35px;
+  background: linear-gradient(45deg, #e72d69, #ff759c);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(255,60,120,.4);
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+}
+
+#message {
+  display: none;
+  animation: appear 1.2s ease;
+}
+
+#message h2 {
+  color: #ff8eae;
+  font-size: 29px;
+  margin-bottom: 20px;
+}
+
+.letter {
+  background: rgba(255,255,255,.07);
+  border-radius: 18px;
+  padding: 22px;
+  line-height: 2.3;
+  color: #ffe2eb;
+  font-size: 17px;
+  text-align: center;
+}
+
+.floating {
+  position: fixed;
+  bottom: -40px;
+  color: #ff719b;
+  animation: floatUp 7s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
 </style>
 </head>
 
 <body>
-<div class="space">
-  <div class="nebula one"></div>
-  <div class="nebula two"></div>
-  <div class="stars"></div>
-  <div class="planet"></div>
-</div>
-<div class="glow"></div>
 
 <div class="container">
 
-  <div class="top-bar">
-    <div class="developer">
-      <div class="avatar">
-        <img src="kareem.jpg" alt="Eng. Kareem Hamada" onerror="this.style.display='none'">
-      </div>
-      <div class="developer-info">
-        <small>Designed &amp; Developed by</small>
-        <strong>Eng. Kareem Hamada</strong>
-      </div>
-    </div>
+  <div id="home">
+    <div class="heart">❤️</div>
+
+    <h1>إلى Asia</h1>
+
+    <p>
+      عندي ليكي مفاجأة صغيرة...
+      <br>
+      وعايزك تفتحيها بنفسك ❤️
+    </p>
+
+    <button onclick="openGift()">
+      افتحي هديتك ❤️
+    </button>
   </div>
 
-  <header class="hero">
-    <div class="logo">QUREO AI</div>
-    <div class="subtitle">Solve • Learn • Grow</div>
-  </header>
+  <div id="message">
 
-  <section class="panel">
-    <h2 class="panel-title">🤖 مرحباً بك في <span>QUREO AI</span></h2>
+    <div class="heart">💗</div>
 
-    <div class="features">
-      <div class="feature">
-        <h3>✨ مساعدة ذكية</h3>
-        <p>افهم السؤال والتدريب بطريقة سهلة.</p>
-      </div>
-      <div class="feature">
-        <h3>📚 شرح مبسط</h3>
-        <p>خطوات سهلة وواضحة تساعدك على التعلم.</p>
-      </div>
-      <div class="feature">
-        <h3>💻 مواد متعددة</h3>
-        <p>Python و JavaScript ولغات برمجة أخرى.</p>
-      </div>
-      <div class="feature">
-        <h3>🎯 تعلم بطريقتك</h3>
-        <p>تلميح أو شرح أو إجابة مع التوضيح.</p>
-      </div>
-    </div>
-  </section>
+    <h2>رسالة ليكي يا Asia</h2>
 
-  <section class="panel">
-    <div class="form-heading">
-      <h2>🚀 حلل سؤالك</h2>
-      <span class="ready">● جاهز للمساعدة</span>
-    </div>
+    <div class="letter">
+      بحبك ❤️
 
-    <div class="field auto-detect">
-      <div class="auto-icon">🧠</div>
-      <div>
-        <strong>التعرّف الذكي على السؤال</strong>
-        <p>QUREO AI هيحدد تلقائياً إذا كان السؤال برمجياً، وهيحاول يعرف لغة البرمجة ونوع السؤال من النص أو الصورة.</p>
-      </div>
-      <span>تلقائي</span>
+      <br>
+
+      يمكن مش بعرف أعبّرلك كل يوم عن
+      اللي جوايا، بس عايزك تعرفي إنك
+      غالية عندي أكتر مما تتخيلي.
+
+      <br>
+
+      وجودك في حياتي بيفرق معايا،
+      وضحكتك بتخلّي يومي أحلى.
+
+      <br>
+
+      أنا بحبك، ومش عايز أخسر وجودك
+      في حياتي، ونفسي نفضل دايمًا مع
+      بعض ونعيش ذكريات حلوة كتير.
+
+      <br>
+
+      <strong style="color:#ff8eae">
+        بحبك، ووجودك عندي بالدنيا كلها ❤️
+      </strong>
     </div>
 
-    <div class="field">
-      <div class="question-top">
-        <label for="question">✍️ اكتب سؤالك هنا</label>
-        <span class="counter" id="counter">0 / 5000</span>
-      </div>
+  </div>
 
-      <textarea id="question" maxlength="5000" placeholder="اكتب سؤالك هنا..."></textarea>
-
-      <label class="upload">
-        📷 اضغط لرفع صورة السؤال
-        <small>PNG / JPG / WEBP — حتى 20MB</small>
-        <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
-      </label>
-
-      <img id="imagePreview" alt="معاينة الصورة">
-    </div>
-
-    <div class="quick-title">⚡ أمثلة سريعة</div>
-    <div class="quick-buttons">
-      <button type="button" onclick="setExample('اشرح لي هذا الكود خطوة بخطوة')">اشرح كود</button>
-      <button type="button" onclick="setExample('اكتشف الخطأ في هذا الكود واشرح طريقة إصلاحه')">اكتشف خطأ</button>
-      <button type="button" onclick="setExample('اختبرني في أساسيات البرمجة')">اختبرني</button>
-    </div>
-
-    <div class="mode-title">🎯 اختر طريقة المساعدة</div>
-    <div class="modes">
-      <button type="button" class="mode active" data-mode="تلميح أولاً">💡 تلميح أولاً</button>
-      <button type="button" class="mode" data-mode="شرح الحل">📖 شرح الحل</button>
-      <button type="button" class="mode" data-mode="الإجابة">✅ الإجابة</button>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="solve-btn" id="solveButton" onclick="solveQuestion()">✨ حل السؤال</button>
-      <button type="button" class="clear-btn" onclick="clearAll()">مسح</button>
-    </div>
-
-    <div class="answer">
-      <h3>🤖 إجابة QUREO AI</h3>
-
-      <div class="answer-tools">
-        <button type="button" class="copy-btn" id="copyButton" onclick="copyAnswer()">📋 نسخ الإجابة</button>
-      </div>
-
-      <div id="answerText" class="answer-content" aria-live="polite">اكتب سؤالك هنا لتبدأ!</div>
-
-      <p class="notice">🧠 مش محتاج تختار لغة البرمجة أو نوع السؤال؛ اكتب السؤال أو ارفع صورته وسيحاول QUREO AI فهمه تلقائياً.</p>
-    </div>
-  </section>
-
-  <footer>QUREO AI © 2026 — جميع الحقوق محفوظة</footer>
 </div>
 
 <script>
-"use strict";
 
-const question = document.getElementById("question");
-const counter = document.getElementById("counter");
-const answerText = document.getElementById("answerText");
-const imageInput = document.getElementById("imageInput");
-const imagePreview = document.getElementById("imagePreview");
-const solveButton = document.getElementById("solveButton");
-
-let selectedMode = "تلميح أولاً";
-let previewUrl = null;
-
-question.addEventListener("input", () => {
-  counter.textContent = `${question.value.length} / 5000`;
-});
-
-function setExample(exampleText) {
-  question.value = exampleText;
-  counter.textContent = `${question.value.length} / 5000`;
-  question.focus();
+function openGift() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("message").style.display = "block";
 }
 
-document.querySelectorAll(".mode").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".mode").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    selectedMode = button.dataset.mode;
-  });
-});
+function createHeart() {
+  const heart = document.createElement("div");
 
-function clearPreview() {
-  if (previewUrl) {
-    URL.revokeObjectURL(previewUrl);
-    previewUrl = null;
-  }
+  heart.className = "floating";
+  heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
 
-  imagePreview.removeAttribute("src");
-  imagePreview.style.display = "none";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
 }
 
-imageInput.addEventListener("change", function () {
-  const file = this.files && this.files[0];
-  clearPreview();
+setInterval(createHeart, 500);
 
-  if (!file) return;
-
-  const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
-
-  if (!allowedTypes.includes(file.type)) {
-    alert("اختر صورة PNG أو JPG أو WEBP.");
-    this.value = "";
-    return;
-  }
-
-  if (file.size > 20 * 1024 * 1024) {
-    alert("حجم الصورة يجب ألا يتجاوز 20MB.");
-    this.value = "";
-    return;
-  }
-
-  previewUrl = URL.createObjectURL(file);
-  imagePreview.src = previewUrl;
-  imagePreview.style.display = "block";
-});
-
-function readImageAsDataURL(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("تعذرت قراءة الصورة."));
-
-    reader.readAsDataURL(file);
-  });
-}
-
-function getResponseText(response) {
-  if (typeof response === "string") return response;
-
-  const content = response?.message?.content ?? response?.content ?? response?.text;
-
-  if (typeof content === "string") return content;
-
-  if (Array.isArray(content)) {
-    return content.map(item => {
-      if (typeof item === "string") return item;
-      return item?.text || "";
-    }).join("\n").trim();
-  }
-
-  return "";
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function inlineFormat(value) {
-  return escapeHTML(value)
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>");
-}
-
-function formatAIAnswer(text) {
-  const lines = String(text).replace(/\r\n/g, "\n").split("\n");
-
-  let html = "";
-  let paragraph = [];
-  let listType = null;
-  let inCode = false;
-  let codeLines = [];
-
-  function closeParagraph() {
-    if (!paragraph.length) return;
-
-    html += `<p>${paragraph.map(inlineFormat).join("<br>")}</p>`;
-    paragraph = [];
-  }
-
-  function closeList() {
-    if (!listType) return;
-
-    html += listType === "ul" ? "</ul>" : "</ol>";
-    listType = null;
-  }
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-
-    if (trimmed.startsWith("```")) {
-      closeParagraph();
-      closeList();
-
-      if (!inCode) {
-        inCode = true;
-        codeLines = [];
-      } else {
-        html += `<pre><code>${escapeHTML(codeLines.join("\n"))}</code></pre>`;
-        inCode = false;
-      }
-
-      continue;
-    }
-
-    if (inCode) {
-      codeLines.push(line);
-      continue;
-    }
-
-    if (/^#{1,3}\s/.test(trimmed)) {
-      closeParagraph();
-      closeList();
-
-      const heading = trimmed.replace(/^#{1,3}\s+/, "");
-      html += `<h3>${inlineFormat(heading)}</h3>`;
-      continue;
-    }
-
-    if (!trimmed) {
-      closeParagraph();
-      closeList();
-      continue;
-    }
-
-    if (/^[-*•]\s+/.test(trimmed)) {
-      closeParagraph();
-
-      if (listType !== "ul") {
-        closeList();
-        html += "<ul>";
-        listType = "ul";
-      }
-
-      html += `<li>${inlineFormat(trimmed.replace(/^[-*•]\s+/, ""))}</li>`;
-      continue;
-    }
-
-    if (/^\d+[.)]\s+/.test(trimmed)) {
-      closeParagraph();
-
-      if (listType !== "ol") {
-        closeList();
-        html += "<ol>";
-        listType = "ol";
-      }
-
-      html += `<li>${inlineFormat(trimmed.replace(/^\d+[.)]\s+/, ""))}</li>`;
-      continue;
-    }
-
-    closeList();
-    paragraph.push(trimmed);
-  }
-
-  if (inCode) {
-    html += `<pre><code>${escapeHTML(codeLines.join("\n"))}</code></pre>`;
-  }
-
-  closeParagraph();
-  closeList();
-
-  return html || "<p>لم أتمكن من تنسيق الإجابة.</p>";
-}
-
-function buildPrompt(questionText) {
-  let modeInstruction;
-
-  if (selectedMode === "تلميح أولاً") {
-    modeInstruction = "قدّم تلميحاً يساعد الطالب على التفكير فقط، ولا تعرض الحل النهائي أو الكود الكامل.";
-  } else if (selectedMode === "شرح الحل") {
-    modeInstruction = "قدّم الحل الصحيح واشرحه خطوة بخطوة باللغة العربية البسيطة.";
-  } else {
-    modeInstruction = "قدّم الإجابة النهائية الصحيحة مع توضيح مختصر ومباشر.";
-  }
-
-  return `
-أنت QUREO AI، مساعد تعليمي ذكي يفهم الأسئلة تلقائياً.
-
-مهمتك الأولى قبل الإجابة هي تحليل السؤال وتحديد طبيعته بنفسك:
-
-1. قرر هل السؤال برمجي أم سؤال عام أو دراسي آخر.
-2. إذا كان السؤال برمجياً، استنتج لغة البرمجة من صياغة السؤال والكود والرموز والأوامر.
-3. مثال: print() غالباً Python، وconsole.log() غالباً JavaScript. لا تعتمد على هذه الأمثلة وحدها.
-4. استنتج نوع السؤال بنفسك: اختيار من متعدد، كتابة كود، شرح كود، اكتشاف خطأ، أو غير ذلك.
-5. ممنوع أن تطلب من المستخدم اختيار لغة البرمجة أو نوع السؤال.
-6. لا تخلط بين لغات البرمجة. إذا كان السؤال Python فاستخدم Python فقط، وإذا كان JavaScript فاستخدم JavaScript فقط.
-7. إذا لم تكن اللغة واضحة من السؤال، اسأل المستخدم سؤالاً واحداً لتحديدها بدلاً من التخمين.
-8. إذا كان السؤال عاماً وليس برمجياً، أجب عنه مباشرة ولا تحوّله إلى سؤال برمجة.
-
-${modeInstruction}
-
-قواعد الإجابة:
-- أجب باللغة العربية البسيطة المناسبة للمبتدئين.
-- اقرأ السؤال كاملاً.
-- إذا كان اختياراً من متعدد، حدد الاختيار الصحيح واشرح السبب.
-- عند شرح الكود، وضّح وظيفة الأجزاء المهمة.
-- ضع الأكواد داخل كتل Markdown باستخدام ثلاثة backticks، واكتب اسم اللغة الصحيح بعدها.
-- لا تخترع معلومات أو نتائج غير مؤكدة.
-- إذا كانت الصورة غير واضحة أو السؤال ناقصاً، اطلب توضيحاً.
-- لا تطلب من المستخدم تحديد لغة البرمجة أو نوع السؤال.
-
-السؤال:
-${questionText || "اقرأ السؤال من الصورة المرفقة وافهمه تلقائياً ثم أجب."}
-`.trim();
-}
-
-async function solveQuestion() {
-  const questionText = question.value.trim();
-  const imageFile = imageInput.files && imageInput.files[0];
-
-  if (!questionText && !imageFile) {
-    answerText.textContent = "اكتب السؤال أو ارفع صورة أولاً.";
-    question.focus();
-    return;
-  }
-
-  if (!window.puter || !window.puter.ai || typeof window.puter.ai.chat !== "function") {
-    answerText.textContent = "لم يتم تحميل خدمة Puter AI. تأكد من الإنترنت ثم حدّث الصفحة.";
-    return;
-  }
-
-  solveButton.disabled = true;
-  solveButton.textContent = "⏳ جاري التفكير...";
-  answerText.textContent = "جاري تحليل السؤال والتعرف على نوعه ولغة البرمجة...";
-
-  try {
-    const prompt = buildPrompt(questionText);
-    let response;
-
-    if (imageFile) {
-      answerText.textContent = "جاري تجهيز الصورة وتحليل السؤال...";
-      const imageData = await readImageAsDataURL(imageFile);
-
-      response = await puter.ai.chat(prompt, imageData);
-    } else {
-      response = await puter.ai.chat(prompt);
-    }
-
-    const result = getResponseText(response);
-
-    if (!result) {
-      throw new Error("وصل رد فارغ من خدمة الذكاء الاصطناعي.");
-    }
-
-    answerText.innerHTML = formatAIAnswer(result);
-
-  } catch (error) {
-    console.error("QUREO AI Error:", error);
-
-    answerText.textContent =
-      "تعذر الحصول على الإجابة.\n\n" +
-      "تفاصيل الخطأ: " + (error?.message || "خطأ غير معروف") +
-      "\n\nتأكد من اتصال الإنترنت ومن أن خدمة Puter AI متاحة، ثم حاول مرة أخرى.";
-
-  } finally {
-    solveButton.disabled = false;
-    solveButton.textContent = "✨ حل السؤال";
-  }
-}
-
-async function copyAnswer() {
-  const text = answerText.innerText.trim();
-
-  if (!text || text === "اكتب سؤالك هنا لتبدأ!") {
-    alert("لا توجد إجابة لنسخها بعد.");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(text);
-
-    const button = document.getElementById("copyButton");
-    const oldText = button.textContent;
-
-    button.textContent = "✅ تم النسخ";
-
-    setTimeout(() => {
-      button.textContent = oldText;
-    }, 1600);
-
-  } catch (error) {
-    alert("تعذر النسخ تلقائياً. اضغط مطولاً على الإجابة ثم اختر نسخ.");
-  }
-}
-
-question.addEventListener("keydown", event => {
-  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
-    event.preventDefault();
-    solveQuestion();
-  }
-});
-
-function clearAll() {
-  question.value = "";
-  counter.textContent = "0 / 5000";
-  answerText.textContent = "اكتب سؤالك هنا لتبدأ!";
-  imageInput.value = "";
-
-  clearPreview();
-  question.focus();
-}
 </script>
 
 </body>
